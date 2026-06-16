@@ -1,0 +1,10 @@
+bin/
+obj/
+*.suo
+*.user
+.DS_Store
+.vs/
+*.sln
+*.sln.iml
+.idea/
+*.log

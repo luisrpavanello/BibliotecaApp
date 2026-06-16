@@ -1,0 +1,68 @@
+[
+  {
+    "Id": 1,
+    "Title": "qwqwe",
+    "Author": "weqweqw",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 2,
+    "Title": "",
+    "Author": "",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 3,
+    "Title": "eqwe",
+    "Author": "eqweqw",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 4,
+    "Title": "sdad",
+    "Author": "dasdas",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 5,
+    "Title": "dgfgfg",
+    "Author": "gfdgdfgdf",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 6,
+    "Title": "jkhkjh",
+    "Author": "kjljk",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 7,
+    "Title": "fff",
+    "Author": "fff",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 8,
+    "Title": "gdfdfg",
+    "Author": "gdfg",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 9,
+    "Title": "fdsf",
+    "Author": "fsdf",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 10,
+    "Title": "aaaaa",
+    "Author": "aaaaa",
+    "IsBorrowed": false
+  },
+  {
+    "Id": 11,
+    "Title": "aaaaaaaaa",
+    "Author": "aaaaaaaa",
+    "IsBorrowed": false
+  }
+]

@@ -1,0 +1,217 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BibliotecaApp"
+        x:Class="BibliotecaApp.MainWindow"
+        Title="📚 Biblioteca Digital"
+        Width="1000"
+        Height="700"
+        MinWidth="800"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        
+        <Style Selector="Button:pointerover">
+            <Setter Property="Opacity" Value="0.85"/>
+        </Style>
+        
+        <Style Selector="Button#BtnAdicionar">
+            <Setter Property="Background" Value="#2ECC71"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+        <Style Selector="Button#BtnRemover">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+        <Style Selector="Button#BtnEmprestar">
+            <Setter Property="Background" Value="#F39C12"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+        <Style Selector="Button#BtnDevolver">
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        
+        <Style Selector="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="RowBackground" Value="White"/>
+        </Style>
+        
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="#2C3E50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Height" Value="40"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+        <!-- Cabeçalho -->
+        <Border DockPanel.Dock="Top" 
+                Background="#2C3E50" 
+                Padding="20,15">
+            <StackPanel>
+                <TextBlock Text="📚 Sistema de Gerenciamento de Biblioteca" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+                <TextBlock Text="Gerencie seus livros de forma simples e eficiente" 
+                           FontSize="14" 
+                           Foreground="#BDC3C7"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Painel de Estatísticas -->
+        <Border DockPanel.Dock="Top" 
+                Background="White" 
+                Padding="20,15"
+                BorderThickness="0,0,0,1"
+                BorderBrush="#E0E0E0">
+            <StackPanel Orientation="Horizontal" Spacing="30">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="📊" FontSize="20"/>
+                    <StackPanel>
+                        <TextBlock Text="Total de Livros" 
+                                   FontSize="12" 
+                                   Foreground="#7F8C8D"/>
+                        <TextBlock Text="{Binding Books.Count}" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#2C3E50"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="✅" FontSize="20"/>
+                    <StackPanel>
+                        <TextBlock Text="Disponíveis" 
+                                   FontSize="12" 
+                                   Foreground="#7F8C8D"/>
+                        <TextBlock Text="{Binding AvailableBooks}" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#27AE60"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="❌" FontSize="20"/>
+                    <StackPanel>
+                        <TextBlock Text="Emprestados" 
+                                   FontSize="12" 
+                                   Foreground="#7F8C8D"/>
+                        <TextBlock Text="{Binding BorrowedBooks}" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#E74C3C"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Botões de Ação -->
+        <Border DockPanel.Dock="Top" 
+                Background="White" 
+                Padding="20,15"
+                BorderThickness="0,0,0,1"
+                BorderBrush="#E0E0E0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button x:Name="BtnAdicionar" 
+                        Content="➕ Adicionar Livro"
+                        Width="150"
+                        Height="36"/>
+                <Button x:Name="BtnRemover" 
+                        Content="🗑️ Remover"
+                        Width="150"
+                        Height="36"/>
+                <Button x:Name="BtnEmprestar" 
+                        Content="📤 Emprestar"
+                        Width="150"
+                        Height="36"/>
+                <Button x:Name="BtnDevolver" 
+                        Content="📥 Devolver"
+                        Width="150"
+                        Height="36"/>
+                
+                <Border Background="#ECF0F1" 
+                        CornerRadius="20" 
+                        Margin="20,0,0,0"
+                        Padding="12,6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="🔍" FontSize="14"/>
+                        <TextBox x:Name="SearchBox"
+                                 PlaceholderText="Pesquisar livro..."
+                                 Width="200"
+                                 BorderThickness="0"
+                                 Background="Transparent"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid com os Livros -->
+        <DataGrid x:Name="BooksGrid"
+                  ItemsSource="{Binding Books}"
+                  AutoGenerateColumns="False"
+                  Margin="20"
+                  VerticalAlignment="Stretch"
+                  SelectionMode="Single"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True">
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" 
+                                    Width="60"
+                                    Binding="{Binding Id}"
+                                    FontWeight="Bold"/>
+                
+                <DataGridTextColumn Header="📖 Título" 
+                                    Width="*"
+                                    Binding="{Binding Title}"
+                                    FontSize="14"/>
+                
+                <DataGridTextColumn Header="✍️ Autor" 
+                                    Width="*"
+                                    Binding="{Binding Author}"
+                                    FontSize="14"/>
+                
+                <DataGridTemplateColumn Header="📌 Status" 
+                                        Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="12" 
+                                    Padding="8,4"
+                                    HorizontalAlignment="Center"
+                                    Margin="5,2"
+                                    Background="{Binding IsBorrowed, 
+                                               Converter={x:Static local:BoolToColorConverter.Instance}}">
+                                <TextBlock Text="{Binding IsBorrowed, 
+                                                 Converter={x:Static local:BoolToStatusConverter.Instance}}"
+                                           Foreground="White"
+                                           FontWeight="Bold"
+                                           FontSize="12"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
